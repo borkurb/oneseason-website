@@ -118,10 +118,10 @@ p{margin:0;max-width:60ch}
 .close .copy{position:relative;z-index:2;display:grid;gap:1.4rem;padding-bottom:clamp(48px,9vh,110px)}
 .close .copy p{opacity:.9;max-width:46ch}
 @media (min-width:900px){
-  .close .copy{padding-left:66%}
+  .close .copy{justify-self:end;width:min(460px,40vw);max-width:none;margin:0 clamp(32px,6vw,110px) 0 0;padding-left:0}
   .close .copy p{max-width:none}
   .close h2{font-size:clamp(1.8rem,2.5vw,2.4rem)}
-  .close::after{background:linear-gradient(0deg,rgba(10,12,12,.7) 0%,rgba(10,12,12,.15) 50%,rgba(10,12,12,.05) 100%),linear-gradient(270deg,rgba(10,12,12,.55) 0%,rgba(10,12,12,0) 50%)}
+  .close::after{background:radial-gradient(ellipse 60% 70% at 92% 92%,rgba(10,12,12,.78) 0%,rgba(10,12,12,.45) 45%,rgba(10,12,12,0) 75%),linear-gradient(0deg,rgba(10,12,12,.45) 0%,rgba(10,12,12,0) 40%)}
 }
 .contact{font-size:1.05rem}
 footer{background:var(--basalt);color:#a8b0ac;font-size:.92rem;padding-top:36px;padding-bottom:36px;border-top:1px solid #2c3331}
@@ -386,7 +386,7 @@ Börkur Bjarnason, founder</span>
 
   <section class="close pad" id="close">
     <img src="img/os-lake-sunset-hd.jpg" alt="The Jeep on a lakeside gravel road with the sun setting over the water" loading="lazy">
-    <div class="copy inner" style="width:100%">
+    <div class="copy inner">
       <h2>A few journeys each year,<br>from May 2027</h2>
       <p>Every journey begins with a few questions about you. We agree the frame in writing, then meet on a short video call before anything is booked.</p>
       <div><a class="link" href="#request" style="color:#fff">Tell me about your journey <span aria-hidden="true">→</span></a></div>
