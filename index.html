@@ -392,7 +392,12 @@ Börkur Bjarnason, founder</span>
     </div>
   </section>
 
-  <section class="band pad" id="request">
+</main>
+</div>
+
+<div class="view" id="v-request">
+<main>
+  <section class="band pad" id="request" style="padding-top:clamp(130px,14vw,180px);min-height:100svh">
     <div class="inner req">
       <div class="side">
         <h2>Tell me about your journey</h2>
@@ -831,7 +836,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".playbtn");if(b)
  if(!vm.hidden&&(e.target===vm||e.target.closest(".vclose")))closeV();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!vm.hidden)closeV();});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-journey]");if(!a)return;const d=document.getElementById("tDream");if(d&&!d.value.trim())d.value='I like the sound of "'+a.dataset.journey+'". ';});
-const PAGES={journeys:"v-journeys","how-it-works":"v-how-it-works",about:"v-about",partners:"v-partners"};
+const PAGES={request:"v-request",journeys:"v-journeys","how-it-works":"v-how-it-works",about:"v-about",partners:"v-partners"};
 function route(){
  const h=location.hash.slice(1), page=PAGES[h]||"v-home";
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===page));
