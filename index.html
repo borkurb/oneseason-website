@@ -423,11 +423,11 @@ Börkur Bjarnason, founder</span>
           </div>
           <div class="row" id="whenMonthRow">
             <label for="tWhen">Month or season<input id="tWhen" name="when" placeholder="Late May 2027"></label>
-            <label for="tDays">Days in Iceland<input id="tDays" name="days" type="number" min="2" max="30" placeholder="7" inputmode="numeric"></label>
+            <label for="tDays">Days with me<input id="tDays" name="days" type="number" min="2" max="30" placeholder="7" inputmode="numeric"></label>
           </div>
           <div class="row" id="whenDatesRow" hidden>
-            <label for="tFrom">First day<input id="tFrom" name="from" type="date"></label>
-            <label for="tTo">Last day<input id="tTo" name="to" type="date"></label>
+            <label for="tFrom">First day with me<input id="tFrom" name="from" type="date"></label>
+            <label for="tTo">Last day with me<input id="tTo" name="to" type="date"></label>
           </div>
         </fieldset>
 
@@ -781,7 +781,7 @@ $("#tripForm").addEventListener("submit",async e=>{
  const dates=$("#wDates").checked;
  try{const L=v=>Array.isArray(v)?v.join(", "):(v===true?"Yes":v===false?"No":v);const F={
    name:$("#tName").value.trim(),email:$("#tEmail").value.trim(),country:$("#tCountry").value.trim(),guests:$("#tGuests").value,
-   when:dates?(($("#tFrom").value||"?")+" to "+($("#tTo").value||"?")):$("#tWhen").value.trim(),days:dates?"":$("#tDays").value,
+   when:dates?(($("#tFrom").value||"?")+" to "+($("#tTo").value||"?")):$("#tWhen").value.trim(),days_with_me:dates?"":$("#tDays").value,
    travel:(document.querySelector('input[name=drive]:checked')||{}).value||"",sleep:$("#tSleep").value,feel:picked("#tFeel"),
    gift:$("#tGift").checked,giftNote:$("#tGiftNote").value.trim(),food:picked("#tFood"),restaurants:$("#tRest").value.trim(),
    music:$("#tMusic").value.trim(),fit:picked("#tFit"),dream:$("#tDream").value.trim()};const O={};for(const k in F)O[k]=L(F[k]);
