@@ -79,6 +79,8 @@ p{margin:0;max-width:60ch}
 }
 .ch figure{margin:0;aspect-ratio:3/2;overflow:hidden}
 .ch figure img{transition:transform 1.6s ease}
+.about-ch figure img{position:absolute;inset:0}
+@media (max-width:900px){.about-ch figure{aspect-ratio:4/5!important}}
 .ch:hover figure img{transform:scale(1.03)}
 .ch .t{display:grid;gap:1rem}
 .ch .when{color:var(--moss);font-weight:400;font-size:.95rem}
@@ -634,8 +636,8 @@ Börkur Bjarnason, founder</span>
 </header>
 <main>
   <section class="band pad">
-    <div class="inner ch" style="margin-bottom:0;align-items:start">
-      <figure style="aspect-ratio:4/5"><img src="img/os-borkur-shore.jpg" alt="Börkur from behind, hands clasped, looking out across a wide sand flat towards a low golden light under grey clouds" loading="lazy" style="object-position:center 60%"></figure>
+    <div class="inner ch about-ch" style="margin-bottom:0;align-items:stretch">
+      <figure style="aspect-ratio:auto;position:relative;min-height:320px"><img src="img/os-borkur-shore.jpg" alt="Börkur from behind, hands clasped, looking out across a wide sand flat towards a low golden light under grey clouds" loading="lazy" style="object-position:center 60%"></figure>
       <div class="t">
         <span class="when">In my own words</span>
         <p>I grew up in Húsavík, a small fishing town in the north of Iceland, where whales swim past the harbour. As a young man I thought I would be an actor, or work with engines and machines. Then one flight lesson changed everything. I walked straight from the airfield to the bank and borrowed the money to become a pilot.</p>
