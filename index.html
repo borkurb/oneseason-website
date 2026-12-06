@@ -378,7 +378,7 @@ Börkur Bjarnason, founder</span>
       <div class="t">
         <h2>The gift they will never see coming</h2>
         <p>Booking for your partner or a friend? I plan it with you in complete secrecy. When the day comes, a sealed envelope arrives at their door, with a hand-drawn map and a hint of what to pack.</p>
-        <div><a class="link" href="#request">Plan a surprise <span aria-hidden="true">→</span></a></div>
+        <div><a class="link" href="#request" data-gift>Plan a surprise <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </section>
@@ -835,6 +835,7 @@ const closeV=()=>{vv.pause();vv.removeAttribute("src");vv.load();vm.hidden=true;
 document.addEventListener("click",e=>{const b=e.target.closest(".playbtn");if(b){vv.poster=b.dataset.poster||"";vv.src=b.dataset.video;vm.hidden=false;vv.play().catch(()=>{});return;}
  if(!vm.hidden&&(e.target===vm||e.target.closest(".vclose")))closeV();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!vm.hidden)closeV();});
+document.addEventListener("click",e=>{if(e.target.closest("[data-gift]")){const g=document.getElementById("tGift");if(g&&!g.checked){g.checked=true;g.dispatchEvent(new Event("change"));}}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-journey]");if(!a)return;const d=document.getElementById("tDream");if(d&&!d.value.trim())d.value='I like the sound of "'+a.dataset.journey+'". ';});
 const PAGES={request:"v-request",journeys:"v-journeys","how-it-works":"v-how-it-works",about:"v-about",partners:"v-partners"};
 function route(){
