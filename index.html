@@ -157,6 +157,7 @@ footer .mark{color:#c9cdd0;width:220px}
 .req .facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
 .req .facts b{font-weight:400;color:var(--gold)}
 .req .facts span{color:var(--soft)}
+.trip .form-note{color:var(--soft);font-size:.95rem;margin:0}
 .req .req-photo{margin:.8rem 0 0;width:min(100%,300px);aspect-ratio:3/4;overflow:hidden}
 .req .req-photo img{object-position:50% 40%}
 form.trip{display:grid;gap:2.4rem}
@@ -357,7 +358,7 @@ Börkur Bjarnason, founder</span>
     <div class="inner">
       <div class="head">
         <h2>Planned like a flight<br>Lived in the moment</h2>
-        <p class="soft">Every morning begins with a weather briefing over coffee. A few nights are booked ahead; the days between stay open, so we can follow the light.</p>
+        <p class="soft">Every morning begins with a weather briefing over coffee. Every night is reserved ahead, but in a way we can change, so we can follow the light.</p>
       </div>
       <div class="three">
         <div><h3>Every detail arranged</h3><p>Hotels, activities and gear are booked and checked before you land. You never handle logistics on the road.</p></div>
@@ -419,6 +420,7 @@ Börkur Bjarnason, founder</span>
       </div>
 
       <form class="trip" id="tripForm" novalidate>
+        <p class="form-note">Only your name and email are needed. Everything else is optional, and helps me shape your first plan.</p>
         <div class="row">
           <label for="tName">Your name<input id="tName" name="name" required autocomplete="name"></label>
           <label for="tEmail">Email<input id="tEmail" name="email" type="email" required autocomplete="email"></label>
@@ -436,7 +438,7 @@ Börkur Bjarnason, founder</span>
           </div>
           <div class="row" id="whenMonthRow">
             <label for="tWhen">Month or season<input id="tWhen" name="when" placeholder="Late May 2027"></label>
-            <label for="tDays">Days with me<input id="tDays" name="days" type="number" min="2" max="30" placeholder="7" inputmode="numeric"></label>
+            <label for="tDays">Days with me<input id="tDays" name="days" type="number" min="1" max="30" placeholder="7" inputmode="numeric"></label>
           </div>
           <div class="row" id="whenDatesRow" hidden>
             <label for="tFrom">First day with me<input id="tFrom" name="from" type="date"></label>
@@ -455,8 +457,9 @@ Börkur Bjarnason, founder</span>
 
         <label for="tSleep">Where would you like to sleep?
           <select id="tSleep" name="sleep">
+            <option selected>Not sure yet</option>
             <option>The best hotel in each area</option>
-            <option selected>Mostly hotels, a night or two under canvas</option>
+            <option>Mostly hotels, a night or two under canvas</option>
             <option>A mix of camp and cosy guesthouses</option>
             <option>Under canvas as much as possible</option>
             <option>Wherever the best spot is that night</option>
@@ -512,8 +515,8 @@ Börkur Bjarnason, founder</span>
         </details>
 
         <div>
-          <label for="tDream">Tell me about yourselves<small>Who you are, what you love, the one thing you would hate to miss.</small>
-            <textarea id="tDream" name="dream" required placeholder="We are two old friends who love long walks and good food. We want to see a glacier up close and sleep somewhere quiet by the sea…"></textarea>
+          <label for="tDream">Tell me about yourselves<small>Who you are, what you love, the one thing you would hate to miss. Optional, but it helps.</small>
+            <textarea id="tDream" name="dream" placeholder="We are two old friends who love long walks and good food. We want to see a glacier up close and sleep somewhere quiet by the sea…"></textarea>
           </label>
           <div class="mic" style="margin-top:.9rem">
             <button type="button" id="micBtn" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="currentColor"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Speak instead</span></button>
@@ -598,7 +601,7 @@ Börkur Bjarnason, founder</span>
         <div><b>Day rate</b><span>Me as your guide and driver, the Jeep, camping gear and insurance. Priced to do things properly.</span></div>
         <div><b>Journey costs</b><span>Hotels, meals, activities and fuel, itemised in your plan.</span></div>
         <div><b>Deposit</b><span>30% to confirm. The balance is due 30 days before you arrive.</span></div>
-        <div><b>Freedom</b><span>Nights are booked so they can be changed. If we move on early or stay longer, any change fee or difference goes on your final bill. Flexibility is part of the price.</span></div>
+        <div><b>Freedom</b><span>Nights are booked so they can be changed. If we move on early or stay longer, I tell you what it costs first and only change it with your OK. The difference goes on your final bill. Flexibility is part of the price.</span></div>
         <div><b>Tips</b><span>Never expected. The price is the whole price.</span></div>
       </div>
     </div>
