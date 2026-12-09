@@ -106,6 +106,17 @@ p{margin:0;max-width:60ch}
 .whohead{display:grid;gap:1rem;max-width:760px}
 .three.light{border-top-color:var(--line)}
 .three.light p{color:var(--soft)}
+.forwho{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center}
+.forwho figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.forwho figure img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.forwho .t{display:grid;gap:clamp(28px,4vw,48px)}
+.forwho h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.1}
+.who3{display:grid;gap:0}
+.who3 div{padding:clamp(18px,2.2vw,28px) 0;border-top:1px solid var(--line)}
+.who3 div:last-child{border-bottom:1px solid var(--line)}
+.who3 h3{color:var(--gold);font-size:clamp(1.35rem,2.2vw,1.8rem);margin:0 0 .4rem}
+.who3 p{color:var(--soft);margin:0;font-size:1.08rem}
+@media (max-width:900px){.forwho{grid-template-columns:minmax(0,1fr)}.forwho figure{aspect-ratio:3/2}}
 
 /* gift */
 .gift{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -319,6 +330,20 @@ Börkur Bjarnason, founder</span>
     </div>
   </section>
 
+  <section class="band pad forwho-band">
+    <div class="inner forwho">
+      <figure><img src="img/os-ch-reflect.jpg" alt="Green northern lights over dark trees" loading="lazy"></figure>
+      <div class="t">
+        <h2>For grown-ups,<br>whatever your age</h2>
+        <div class="who3">
+          <div><h3>The two of you</h3><p>Time together, after the busy years.</p></div>
+          <div><h3>Old friends</h3><p>The trip you have been talking about for twenty years.</p></div>
+          <div><h3>Someone who has earned it</h3><p>A breather after a hard stretch, or simply a long one.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band pad" id="journeys" style="padding-top:0">
     <div class="inner">
       <div class="intro">
@@ -351,19 +376,6 @@ Börkur Bjarnason, founder</span>
       <div class="head">
         <h2>Planned like a flight<br>Lived in the moment</h2>
         <p class="soft">Every morning begins with a weather briefing over coffee. Every night is reserved ahead, but in a way we can change, so we can follow the light.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band pad">
-    <div class="inner">
-      <div class="whohead">
-        <h2>For grown-ups, whatever your age</h2>
-      </div>
-      <div class="three light">
-        <div><h3>The two of you</h3><p>Time together, after the busy years.</p></div>
-        <div><h3>Old friends</h3><p>The trip you have been talking about for twenty years.</p></div>
-        <div><h3>Someone who has earned it</h3><p>A breather after a hard stretch, or simply a long one.</p></div>
       </div>
     </div>
   </section>
