@@ -172,6 +172,10 @@ footer .mark{color:#c9cdd0;width:220px}
 .req .facts b{font-weight:400;color:var(--gold)}
 .req .facts span{color:var(--soft)}
 .trip .form-note{color:var(--soft);font-size:.95rem;margin:0}
+.trip .jpick{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;border:1px solid var(--gold);color:var(--ink);font-size:.95rem;background:rgba(13,15,14,.55)}
+.trip .jpick[hidden]{display:none}
+.trip .jpick small{color:var(--soft);display:block;width:100%;font-size:.85rem}
+.trip .jpick button{margin-left:auto;background:none;border:0;color:var(--soft);font-size:1.3rem;line-height:1;cursor:pointer;padding:0 .2rem}
 .req .req-photo{margin:.8rem 0 0;width:min(100%,300px);aspect-ratio:3/4;overflow:hidden}
 .req .req-photo img{object-position:50% 40%}
 form.trip{display:grid;gap:2.4rem}
@@ -429,6 +433,7 @@ Börkur Bjarnason, founder</span>
       </div>
 
       <form class="trip" id="tripForm" novalidate>
+        <div class="jpick" id="jPick" hidden><span>You are asking about <b id="jPickName"></b></span><button type="button" id="jPickX" aria-label="Remove">×</button><small>It is only a starting point. Your journey is built around you.</small></div>
         <p class="form-note">Only your name and email are needed. Everything else is optional, and helps me shape your first plan.</p>
         <div class="row">
           <label for="tName">Your name<input id="tName" name="name" required autocomplete="name"></label>
@@ -766,7 +771,7 @@ $("#tripForm").addEventListener("submit",async e=>{
    when:dates?(($("#tFrom").value||"?")+" to "+($("#tTo").value||"?")):$("#tWhen").value.trim(),days_with_me:dates?"":$("#tDays").value,
    travel:(document.querySelector('input[name=drive]:checked')||{}).value||"",sleep:$("#tSleep").value,feel:picked("#tFeel"),
    gift:$("#tGift").checked,giftNote:$("#tGiftNote").value.trim(),food:picked("#tFood"),restaurants:$("#tRest").value.trim(),
-   music:$("#tMusic").value.trim(),fit:picked("#tFit"),dream:$("#tDream").value.trim()};const O={};for(const k in F)O[k]=L(F[k]);
+   music:$("#tMusic").value.trim(),fit:picked("#tFit"),dream:$("#tDream").value.trim(),journey:$("#jPick").hidden?"":$("#jPickName").textContent};const O={};for(const k in F)O[k]=L(F[k]);
   await send("New trip request – "+F.name,O,F.email);
   btn.textContent="Sent";show("ok","Thank you. Your request has reached me, and I will reply by email soon.");
  }catch(err){btn.disabled=false;btn.textContent="Try again";show("err","Your request could not be sent. Check your connection and try again.");}
@@ -817,7 +822,8 @@ document.addEventListener("click",e=>{const b=e.target.closest(".playbtn");if(b)
  if(!vm.hidden&&(e.target===vm||e.target.closest(".vclose")))closeV();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!vm.hidden)closeV();});
 document.addEventListener("click",e=>{if(e.target.closest("[data-gift]")){const g=document.getElementById("tGift");if(g&&!g.checked){g.checked=true;g.dispatchEvent(new Event("change"));}}});
-document.addEventListener("click",e=>{const a=e.target.closest("[data-journey]");if(!a)return;const d=document.getElementById("tDream");if(d&&!d.value.trim())d.value='I like the sound of "'+a.dataset.journey+'". ';});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-journey]");if(!a)return;document.getElementById("jPickName").textContent=a.dataset.journey;document.getElementById("jPick").hidden=false;});
+document.addEventListener("click",e=>{if(e.target.closest("#jPickX"))document.getElementById("jPick").hidden=true;});
 const PAGES={request:"v-request","how-it-works":"v-how-it-works",about:"v-about",partners:"v-partners"};
 function route(){
  const h=location.hash.slice(1), page=PAGES[h]||"v-home";
